@@ -9,6 +9,7 @@ LANGS = ('uz', 'ru')
 
 # Interface: page markup and texts built by the page script (longest phrases win).
 PAGE = {
+    '${matchedResult.matched} / ${matchedResult.total} mahsulot artikul va birlik bo‘yicha mos. Nomlar ham aynan bir xil bo‘lishi kerak. Bu hali iiko’ga yuborishga tayyor hujjat emas.': '${matchedResult.matched} / ${matchedResult.total} товаров совпадают по артикулу и единице. Наименования также должны точно совпадать. Это ещё не готовый к отправке в iiko документ.',
     'Yangi versiya bor: v': 'Доступна новая версия: v',
     ' (hozirgi v': ' (текущая v',
     'Yangilash': 'Обновить',

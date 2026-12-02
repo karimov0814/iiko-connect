@@ -36,3 +36,21 @@ class I18nTest(unittest.TestCase):
                 found.add(m.group(1))
         missing = [t for t in found if re.search('[‘’]', i18n.message(t, 'ru'))]
         self.assertEqual(missing, [])
+
+
+class MixedLanguageTest(unittest.TestCase):
+    def test_russian_page_has_no_half_translated_texts(self):
+        """A text must be fully Russian: a long PAGE key that stops matching after an edit
+        leaves only its shorter pieces translated, which mixes the two languages."""
+        import re
+        from pathlib import Path
+        html = (Path(__file__).resolve().parents[1] / 'web' / 'index.html').read_text(encoding='utf-8')
+        ru = i18n.page(html, 'ru')
+        uz_word = re.compile(r"\b[A-Za-z]*[oOgG][‘’][a-z]+\b|\b(?:va|bilan|uchun|yoki|emas|kerak|mahsulot|hujjat|qator|ustun|bo‘yicha)\b")
+        mixed = []
+        for m in re.finditer(r"'((?:[^'\\\n]|\\.){2,800})'|`([^`]{2,800})`|>([^<>]{2,800})<", ru):
+            text = next(g for g in m.groups() if g is not None)
+            if re.search(r'[\u0400-\u04FF]{2}', text) and uz_word.search(text):
+                mixed.append(text[:200])
+        self.assertEqual(mixed, [])
+
