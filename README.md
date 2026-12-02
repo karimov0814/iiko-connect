@@ -93,3 +93,15 @@ Import endi alohida ekranlarga o‘tmaydi: Hujjatlar sahifasida 5 bo‘lim ketma
 5. Tasdiqlash: hujjat tayyor bo‘lgach ochiladi; belgi qo‘yilmaguncha yuborish faol emas.
 
 Oldingi ma’lumot o‘zgarsa, unga bog‘liq tekshiruv/draft/tasdiq bekor qilinadi. So‘rov davomida formalar vaqtincha qulflanadi, eskirgan javoblar qabul qilinmaydi. /iiko/check lokal API amali faqat xotiradagi iiko nomenklaturasi bilan solishtiradi, hujjat yaratmaydi. Mahsulotlar va limitlar alohida sozlamalar sahifasida qoladi.
+
+## Yangilanishlar (avtomatik)
+`.exe` har ochilganda GitHub’dagi oxirgi relizni (https://github.com/karimov0814/iiko-connect/releases) tekshiradi. Yangi versiya bo‘lsa, oyna tepasida «Yangi versiya bor» xabari chiqadi; «Yangilash» bosilsa dastur yangi `.exe` ni yuklab oladi, SHA-256 bilan tekshiradi, eski faylni almashtiradi va qayta ochiladi. Sozlamalar, jurnal va oyna ma’lumotlari `.exe` yonida qolgani uchun saqlanadi. Internet bo‘lmasa tekshiruv jimgina o‘tkazib yuboriladi.
+
+Yangi versiya chiqarish: o‘zgarishlarni `main` ga yuklang, keyin versiya tegini qo‘ying, masalan:
+```
+git tag v1.1.0
+git push origin v1.1.0
+```
+GitHub Actions testlarni o‘tkazadi, `.exe` ni yig‘adi va relizga `iiko_connect.exe` hamda `iiko_connect.exe.sha256` ni joylaydi. Versiya raqami tegdan olinadi (`src/version.py`). Versiya har safar oldingisidan katta bo‘lishi kerak.
+
+Yangilanish faqat ochiq (Public) repo bilan ishlaydi: dastur relizni parolsiz yuklab oladi. Repo’da parol yoki token saqlamang.

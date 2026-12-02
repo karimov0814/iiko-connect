@@ -12,11 +12,13 @@ from src.importer import parse, validate
 from src.matching import read_catalog, match
 from src.iiko import Client, data_dir
 from src.settings import ProductSettings
-from src import i18n
+from src import i18n, updater
+import subprocess
 from src.excel import convert as convert_excel
 CLIENT = Client()
 CLIENT.root = None  # the user enters the iiko server on first start
 API_LOCK = threading.Lock()
+UPDATE_LOCK = threading.Lock()
 IDLE_LIMIT = int(os.environ.get('IIKO_IDLE', '150'))  # seconds without a browser heartbeat before auto-exit
 LAST_PING = time.time()
 NONCE = secrets.token_urlsafe(32)
@@ -51,6 +53,13 @@ class Handler(BaseHTTPRequestHandler):
                 LAST_PING = time.time()
                 self.reply(200, {'ok': True})
                 return
+            if self.path == '/update/check':
+                self.reply(200, updater.check()); return
+            if self.path == '/update/apply':
+                with UPDATE_LOCK:
+                    tag = updater.apply()
+                threading.Timer(0.8, restart_after_update).start()
+                self.reply(200, {'restarting': True, 'version': tag}); return
             if self.path.startswith('/iiko/'):
                 with API_LOCK:
                     result = self.iiko_action(req)
@@ -139,6 +148,29 @@ def sign_out():
     with API_LOCK:
         try: CLIENT.logout()
         except Exception: pass
+def restart_after_update():
+    """Start the freshly installed .exe, then close this instance (it frees the port for the new one)."""
+    cmd, env = updater.restart_command()
+    flags = getattr(subprocess, 'DETACHED_PROCESS', 0) | getattr(subprocess, 'CREATE_NEW_PROCESS_GROUP', 0)
+    subprocess.Popen(cmd, env=env, close_fds=True, creationflags=flags)
+    try:
+        import webview
+        windows = list(webview.windows)
+    except Exception:
+        windows = []
+    if windows:
+        for w in windows: w.destroy()  # main thread then signs out and stops
+    else:
+        sign_out(); os._exit(0)
+def bind_server(wait):
+    """After an update the previous instance may still hold the port for a few seconds."""
+    deadline = time.time() + wait
+    while True:
+        try:
+            return ThreadingHTTPServer(('127.0.0.1', 8765), Handler)
+        except OSError:
+            if time.time() >= deadline: raise
+            time.sleep(0.5)
 def open_window(url):
     """Show the app in its own window (Windows: Edge WebView2). Blocks until the window is closed.
     Returns False when no window could be shown, so the caller can fall back to the browser."""
@@ -158,14 +190,15 @@ if __name__ == '__main__':
     # The .exe opens its own window; from source the browser is used unless IIKO_WINDOW=1.
     window_mode = frozen or os.environ.get('IIKO_WINDOW') == '1'
     try:
-        server = ThreadingHTTPServer(('127.0.0.1', 8765), Handler)
+        server = bind_server(30 if '--after-update' in sys.argv else 0)
     except OSError:
         print('8765-port band: iiko Connect allaqachon ishlayotgan bo‘lishi mumkin. Brauzerda ' + URL + ' ni oching.', flush=True)
         if not (window_mode and open_window(URL)):
             webbrowser.open(URL)
             if frozen and sys.stdin: input('Chiqish uchun Enter bosing...')
         sys.exit(1)
-    print('iiko Connect: ' + URL, flush=True)
+    print('iiko Connect ' + updater.VERSION + ': ' + URL, flush=True)
+    threading.Thread(target=updater.cleanup, daemon=True).start()
     if window_mode:
         threading.Thread(target=server.serve_forever, daemon=True).start()
         if open_window(URL):

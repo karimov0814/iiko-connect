@@ -9,6 +9,14 @@ LANGS = ('uz', 'ru')
 
 # Interface: page markup and texts built by the page script (longest phrases win).
 PAGE = {
+    'Yangi versiya bor: v': 'Доступна новая версия: v',
+    ' (hozirgi v': ' (текущая v',
+    'Yangilash': 'Обновить',
+    'Keyinroq': 'Позже',
+    'Yuklanmoqda…': 'Загрузка…',
+    'Yangilandi. Dastur qayta ochilmoqda…': 'Обновлено. Программа перезапускается…',
+    'Qayta urinish': 'Повторить',
+    'Yangilash uchun yangi iiko_connect.exe ni oling.': 'Для обновления получите новый iiko_connect.exe.',
     'Miqdori bo‘sh, son emas yoki manfiy bo‘lgan qatorlarni o‘chirish (0 bo‘lganlar qoldiriladi)': 'Удалить строки, где количество пустое, не число или отрицательное (строки с 0 остаются)',
     'Mos · iiko nomi qo‘yildi': 'Совпадает · подставлено наименование iiko',
     'ta mahsulot nomi iiko bilan farq qiladi': 'наименований отличаются от iiko',
@@ -301,6 +309,13 @@ PAGE = {
 
 # Messages from the server (errors, row checks, results).
 MESSAGES = {
+    'Yangilanish manzili ishonchli emas.': 'Адрес обновления не является доверенным.',
+    'Yangilanish nazorat yig‘indisi (SHA-256) topilmadi.': 'Контрольная сумма обновления (SHA-256) не найдена.',
+    'Yangilanish fayli juda katta.': 'Файл обновления слишком большой.',
+    'Yuklangan fayl buzilgan (SHA-256 mos emas). Keyinroq qayta urinib ko‘ring.': 'Загруженный файл повреждён (SHA-256 не совпадает). Попробуйте позже.',
+    'Avtomatik yangilanish faqat Windows .exe dasturida ishlaydi.': 'Автообновление работает только в Windows-программе .exe.',
+    'Yangi versiya topilmadi. Dasturni qayta oching.': 'Новая версия не найдена. Перезапустите программу.',
+    'Yangilanishni yuklab bo‘lmadi. Internetni tekshirib, qayta urinib ko‘ring.': 'Не удалось загрузить обновление. Проверьте интернет и повторите.',
     'Nom tuzatishlari noto‘g‘ri.': 'Неверные исправления наименований.',
     'Settings faylini o‘qib bo‘lmadi. Zaxira nusxasini tekshiring.': 'Не удалось прочитать файл настроек. Проверьте резервную копию.',
     'iiko ro‘yxatidan nomi va birligi bor mahsulotni tanlang.': 'Выберите товар с наименованием и единицей из списка iiko.',
