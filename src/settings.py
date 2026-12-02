@@ -15,7 +15,7 @@ class ProductSettings:
             if value.get('version')!=1 or not isinstance(value.get('servers'),dict): raise ValueError()
             return value
         except (ValueError, TypeError, AttributeError):
-            raise ValueError('Settings faylini o‘qib bo‘lmadi. Zaxira nusxasini tekshiring.') from None
+            raise ValueError('Sozlamalar faylini o‘qib bo‘lmadi. Zaxira nusxasini tekshiring.') from None
     def list(self, server): return list(self._read()['servers'].get(server,{}).values())
     def _write(self, data):
         self.path.parent.mkdir(parents=True,exist_ok=True)
@@ -52,7 +52,7 @@ class ProductSettings:
             if not setting or row['status']!='matched':continue
             row['limits']=setting
             if setting['unit']!=product['unit']:
-                row['limitWarnings'].append('Settings birligi o‘zgargan. Min/maxni qayta saqlang.')
+                row['limitWarnings'].append('Sozlamalardagi birlik o‘zgargan. Min/maxni qayta saqlang.')
                 continue
             quantity=Decimal(row['source']['quantity'])
             if quantity<Decimal(setting['minimum']):row['limitWarnings'].append('Miqdor minimumdan kam')

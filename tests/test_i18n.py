@@ -54,3 +54,13 @@ class MixedLanguageTest(unittest.TestCase):
                 mixed.append(text[:200])
         self.assertEqual(mixed, [])
 
+    def test_russian_page_attributes_are_russian(self):
+        """Tooltips, placeholders and screen-reader labels must follow the chosen language too."""
+        import re
+        from pathlib import Path
+        html = (Path(__file__).resolve().parents[1] / 'web' / 'index.html').read_text(encoding='utf-8')
+        ru = i18n.page(html, 'ru')
+        uz_word = re.compile(r"\b[A-Za-z]*[oOgG][‘’][a-z]+\b|\b(?:va|bilan|uchun|yoki|emas|kerak|bosqichlari|holati|tanlang|kiriting|qator|ustun|mahsulot|hujjat)\b")
+        bad = [v for v in re.findall(r'(?:aria-label|title|placeholder)="([^"]*)"', ru) if uz_word.search(v)]
+        self.assertEqual(bad, [])
+

@@ -9,6 +9,8 @@ LANGS = ('uz', 'ru')
 
 # Interface: page markup and texts built by the page script (longest phrases win).
 PAGE = {
+    'IIKO CONNECT / ISH MAYDONI': 'IIKO CONNECT / РАБОЧАЯ ОБЛАСТЬ',
+    'Import bosqichlari': 'Этапы импорта',
     '${matchedResult.matched} / ${matchedResult.total} mahsulot artikul va birlik bo‘yicha mos. Nomlar ham aynan bir xil bo‘lishi kerak. Bu hali iiko’ga yuborishga tayyor hujjat emas.': '${matchedResult.matched} / ${matchedResult.total} товаров совпадают по артикулу и единице. Наименования также должны точно совпадать. Это ещё не готовый к отправке в iiko документ.',
     'Yangi versiya bor: v': 'Доступна новая версия: v',
     ' (hozirgi v': ' (текущая v',
@@ -97,14 +99,14 @@ PAGE = {
     'Amallar': 'Действия',
     'Tahrirlash': 'Изменить',
     'O‘chirish': 'Удалить',
-    'Mahsulot lokal Settings ro‘yxatidan o‘chirildi.': 'Товар удалён из локальных настроек.',
+    'Mahsulot lokal sozlamalar ro‘yxatidan o‘chirildi.': 'Товар удалён из локальных настроек.',
     'Min/max sozlamalari shu iiko serveri uchun saqlanadi.': 'Настройки мин/макс сохраняются для этого сервера iiko.',
     'Min/max saqlandi. Hujjatni qayta oldindan ko‘ring.': 'Мин/макс сохранены. Подготовьте предпросмотр документа заново.',
-    'Settings faylini o‘qib bo‘lmadi. Zaxira nusxasini tekshiring.': 'Не удалось прочитать файл настроек. Проверьте резервную копию.',
+    'Sozlamalar faylini o‘qib bo‘lmadi. Zaxira nusxasini tekshiring.': 'Не удалось прочитать файл настроек. Проверьте резервную копию.',
     'iiko ro‘yxatidan nomi va birligi bor mahsulotni tanlang.': 'Выберите товар с наименованием и единицей из списка iiko.',
     'Min/max uchun 0 yoki musbat son kiriting.': 'Для мин/макс введите ноль или положительное число.',
     'Minimal miqdor maksimal miqdordan katta bo‘lmasin.': 'Минимальное количество не должно превышать максимальное.',
-    'Settings birligi o‘zgargan. Min/maxni qayta saqlang.': 'Единица в настройках изменилась. Сохраните мин/макс заново.',
+    'Sozlamalardagi birlik o‘zgargan. Min/maxni qayta saqlang.': 'Единица в настройках изменилась. Сохраните мин/макс заново.',
     'Miqdor minimumdan kam': 'Количество ниже минимума',
     'Miqdor maksimumdan ko‘p': 'Количество выше максимума',
 
@@ -318,11 +320,11 @@ MESSAGES = {
     'Yangi versiya topilmadi. Dasturni qayta oching.': 'Новая версия не найдена. Перезапустите программу.',
     'Yangilanishni yuklab bo‘lmadi. Internetni tekshirib, qayta urinib ko‘ring.': 'Не удалось загрузить обновление. Проверьте интернет и повторите.',
     'Nom tuzatishlari noto‘g‘ri.': 'Неверные исправления наименований.',
-    'Settings faylini o‘qib bo‘lmadi. Zaxira nusxasini tekshiring.': 'Не удалось прочитать файл настроек. Проверьте резервную копию.',
+    'Sozlamalar faylini o‘qib bo‘lmadi. Zaxira nusxasini tekshiring.': 'Не удалось прочитать файл настроек. Проверьте резервную копию.',
     'iiko ro‘yxatidan nomi va birligi bor mahsulotni tanlang.': 'Выберите товар с наименованием и единицей из списка iiko.',
     'Min/max uchun 0 yoki musbat son kiriting.': 'Для мин/макс введите ноль или положительное число.',
     'Minimal miqdor maksimal miqdordan katta bo‘lmasin.': 'Минимальное количество не должно превышать максимальное.',
-    'Settings birligi o‘zgargan. Min/maxni qayta saqlang.': 'Единица в настройках изменилась. Сохраните мин/макс заново.',
+    'Sozlamalardagi birlik o‘zgargan. Min/maxni qayta saqlang.': 'Единица в настройках изменилась. Сохраните мин/макс заново.',
     'Miqdor minimumdan kam': 'Количество ниже минимума',
     'Miqdor maksimumdan ko‘p': 'Количество выше максимума',
 
