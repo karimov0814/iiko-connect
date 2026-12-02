@@ -97,11 +97,7 @@ Oldingi ma’lumot o‘zgarsa, unga bog‘liq tekshiruv/draft/tasdiq bekor qilin
 ## Yangilanishlar (avtomatik)
 `.exe` har ochilganda GitHub’dagi oxirgi relizni (https://github.com/karimov0814/iiko-connect/releases) tekshiradi. Yangi versiya bo‘lsa, oyna tepasida «Yangi versiya bor» xabari chiqadi; «Yangilash» bosilsa dastur yangi `.exe` ni yuklab oladi, SHA-256 bilan tekshiradi, eski faylni almashtiradi va qayta ochiladi. Sozlamalar, jurnal va oyna ma’lumotlari `.exe` yonida qolgani uchun saqlanadi. Internet bo‘lmasa tekshiruv jimgina o‘tkazib yuboriladi.
 
-Yangi versiya chiqarish: o‘zgarishlarni `main` ga yuklang, keyin versiya tegini qo‘ying, masalan:
-```
-git tag v1.1.0
-git push origin v1.1.0
-```
-GitHub Actions testlarni o‘tkazadi, `.exe` ni yig‘adi va relizga `iiko_connect.exe` hamda `iiko_connect.exe.sha256` ni joylaydi. Versiya raqami tegdan olinadi (`src/version.py`). Versiya har safar oldingisidan katta bo‘lishi kerak.
+Yangi versiya chiqarish: o‘zgarishlarni `main` ga yuklang va `src/version.py` dagi `VERSION` ni oshiring (masalan `1.0.0` → `1.1.0`). Buni GitHub sahifasida ham qilish mumkin: faylni ochib, qalam belgisini bosing, raqamni o‘zgartirib «Commit changes» qiling.
+GitHub Actions testlarni o‘tkazadi, `.exe` ni yig‘adi va `v1.1.0` relizini `iiko_connect.exe` hamda `iiko_connect.exe.sha256` bilan joylaydi. Versiya har safar oldingisidan katta bo‘lishi kerak; shu raqamli reliz allaqachon bo‘lsa, qayta chiqarilmaydi.
 
 Yangilanish faqat ochiq (Public) repo bilan ishlaydi: dastur relizni parolsiz yuklab oladi. Repo’da parol yoki token saqlamang.
