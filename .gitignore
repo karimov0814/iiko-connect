@@ -1,0 +1,15 @@
+# Local data: never commit (submission log, settings, screenshots, outputs)
+reports/
+output/
+tmp/
+backups/
+webview-data/
+# Python / build
+.venv/
+.build-venv/
+__pycache__/
+*.pyc
+build/
+dist/
+*.spec
+.DS_Store

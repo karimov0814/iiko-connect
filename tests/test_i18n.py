@@ -1,0 +1,38 @@
+import re
+import unittest
+from pathlib import Path
+from src import i18n
+from src.importer import parse, validate
+
+
+class I18nTest(unittest.TestCase):
+    def test_uzbek_is_unchanged(self):
+        self.assertEqual(i18n.message('Miqdor bo‘sh', 'uz'), 'Miqdor bo‘sh')
+        html = Path(__file__).parent.parent.joinpath('web/index.html').read_text(encoding='utf-8')
+        self.assertEqual(i18n.page(html, 'uz'), html)
+
+    def test_row_messages_translated(self):
+        csv = 'art;nom;miqdor\n001;A;\n001;B;x\n'.encode()
+        r = i18n.result(validate(parse(csv, delimiter=';'), {'article': 0, 'name': 1, 'quantity': 2}, 2), 'ru')
+        self.assertEqual(r['products'][0]['errors'], ['Количество пустое — это не ноль'])
+        self.assertIn('Повтор товара, предыдущая строка: 2', r['products'][1]['errors'])
+        self.assertEqual(r['products'][0]['name'], 'A')  # data is not touched
+
+    def test_composite_and_pattern_messages(self):
+        self.assertEqual(i18n.message('iiko HTTP 401. Login/parol yoki sessiyani tekshiring.', 'ru'),
+                         'iiko HTTP 401. Проверьте логин/пароль или сессию.')
+        self.assertEqual(i18n.message('Nomenklatura 7-satrida artikul yoki nom yo‘q.', 'ru'),
+                         'В строке 7 номенклатуры нет артикула или наименования.')
+        self.assertEqual(i18n.message('iiko XML o‘rniga JSON javob qaytardi. Javob formatini tekshirish kerak.', 'ru'),
+                         'iiko вернул ответ JSON вместо XML. Нужно проверить формат ответа.')
+
+    def test_every_server_message_has_translation(self):
+        root = Path(__file__).parent.parent
+        found = set()
+        for f in ['server.py', *map(str, root.glob('src/*.py'))]:
+            if f.endswith(('i18n.py', 'check_csv.py')): continue
+            code = (root / f).read_text(encoding='utf-8')
+            for m in re.finditer(r"(?:ValueError|append|return)\(?\s*'([^'{]*[‘’][^'{]*)'", code):
+                found.add(m.group(1))
+        missing = [t for t in found if re.search('[‘’]', i18n.message(t, 'ru'))]
+        self.assertEqual(missing, [])
